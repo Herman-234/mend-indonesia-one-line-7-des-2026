@@ -45,6 +45,14 @@ def main():
     path = os.path.join(outdir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(line)
+    # Read-back verification: the file on disk must be exactly the entry.
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != line:
+        raise SystemExit(
+            "entry.txt mismatch: wrote %d chars, read back %d chars"
+            % (len(line), len(written))
+        )
     print("wrote %s (%d chars)" % (path, len(line)))
     print(line)
 
