@@ -1,0 +1,14 @@
+Build a make.fun auto-enter entry for the FREE $2 text micro "Indonesia in One Line" — it closes TONIGHT 7 Dec 23:00 WIB, so build fast but correctly.
+
+Competition: slug `u-rainaaprilia-indonesia-in-one-line-13ce195d`, $2, 1 paid winner-takes-all, FREE (no entry fee). One line about Indonesia; judges compare pairwise. Bounty page: https://make.fun/bounty/u-rainaaprilia-indonesia-in-one-line-13ce195d
+
+Hard rules (do not break these):
+- HARD BUDGET: max 20 tool calls total. Do not let your session compact.
+- Workdir: ~/workspace/makefun-indonesia-one-line/ — fresh dir. NEVER put the kit in /tmp (it is ephemeral).
+- Kit: GET https://make.fun/api/competitions/u-rainaaprilia-indonesia-in-one-line-13ce195d/kit (tarball). Read the kit's readme_template and copy the EXACT badge lines into the README.
+- First verify the competition is still open (acceptingSubmissions) via the kit/detail endpoint. If closed or a decided KILL, STOP and report that — do not build.
+- Entry method (SENJATA BARU): produce 3 candidate lines, pick the best 1, give one short reason. The line must be CONCRETE and SPECIFIC (a name, a number, a scene) — never generic.
+- The program must write the chosen line to entry.txt: main.py MUST write entry.txt to MAKEFUN_OUTPUT_DIR / /output FIRST (probe writability, fallback ./output). This is the run_completes rule — writing only to <repo>/output fails.
+- Create a PUBLIC GitHub repo with gh (already authed as Herman-234; local git identity is set per repo — commit WITHOUT -c user.name/-c user.email flags), push the code. Set the repo About BEFORE finishing: homepage = the bounty URL above, a description mentioning the $2 prize, and topics. The submit server returns 422 repo_about if About is missing.
+- Do NOT bundle and do NOT submit — the parent bundles and submits via CLI. Your job ends at a pushed repo.
+- Report back: repo URL, commit SHA, the exact entry line, and confirmation the program runs and writes entry.txt correctly.
